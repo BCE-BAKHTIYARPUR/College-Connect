@@ -1,0 +1,2514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BCE Bakhtiyarpur - Secure Chat Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary: #7209b7;
+            --success: #4cc9f0;
+            --danger: #f72585;
+            --warning: #f8961e;
+            --info: #4895ef;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --gray-light: #e9ecef;
+            --border-radius: 12px;
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header Styles */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+            box-shadow: 0 8px 25px rgba(67, 97, 238, 0.3);
+            transition: var(--transition);
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .college-name {
+            color: var(--dark);
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .tagline {
+            color: var(--gray);
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        /* Card Styles */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Auth Forms */
+        .auth-section {
+            display: block;
+        }
+
+        .auth-form {
+            padding: 40px;
+            margin-bottom: 25px;
+        }
+
+        .form-title {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid var(--gray-light);
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            font-family: 'Inter', sans-serif;
+            transition: var(--transition);
+            background: white;
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+            font-family: 'Inter', sans-serif;
+            transition: var(--transition);
+            width: 100%;
+            margin: 8px 0;
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(67, 97, 238, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--gray), #495057);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger), #b5179e);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success), #4895ef);
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, var(--warning), #f3722c);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-sm {
+            padding: 10px 20px;
+            font-size: 14px;
+        }
+
+        .form-toggle {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid var(--gray-light);
+        }
+
+        .toggle-link {
+            color: var(--primary);
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .toggle-link:hover {
+            color: var(--secondary);
+            text-decoration: underline;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            padding: 25px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        /* Dashboard */
+        .dashboard-section {
+            display: none;
+        }
+
+        .dashboard-header {
+            padding: 30px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+        }
+
+        .user-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .user-details {
+            font-weight: 600;
+            font-size: 1.3rem;
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .action-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            background: var(--light);
+            padding: 20px;
+            gap: 10px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            border: 2px solid var(--gray-light);
+            background: white;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .tab-btn:hover:not(.active) {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* Content Sections */
+        .content-section {
+            padding: 30px;
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Messages Section */
+        .messages-container {
+            height: 500px;
+            overflow-y: auto;
+            padding: 20px;
+            background: var(--light);
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+        }
+
+        .message {
+            background: white;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--primary);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .message:hover {
+            transform: translateX(5px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .message-user {
+            font-weight: 600;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .message-time {
+            color: var(--gray);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .message-department {
+            background: var(--primary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .message-text {
+            color: var(--dark);
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .message-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .like-btn, .reply-btn, .report-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .like-btn {
+            background: var(--gray-light);
+            color: var(--gray);
+        }
+
+        .like-btn.liked {
+            background: var(--danger);
+            color: white;
+        }
+
+        .reply-btn {
+            background: var(--info);
+            color: white;
+        }
+
+        .report-btn {
+            background: var(--warning);
+            color: white;
+        }
+
+        .like-btn:hover, .reply-btn:hover, .report-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Input Section */
+        .input-section {
+            padding: 25px;
+            background: white;
+            border-top: 1px solid var(--gray-light);
+        }
+
+        .input-group {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .message-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid var(--gray-light);
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            font-family: 'Inter', sans-serif;
+            transition: var(--transition);
+            background: white;
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        .message-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+
+        /* Chat Options */
+        .chat-options {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .option-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        /* Admin Panel */
+        .admin-nav {
+            display: flex;
+            background: var(--dark);
+            padding: 20px;
+            gap: 10px;
+            overflow-x: auto;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-btn.active {
+            background: var(--primary);
+            box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .nav-btn:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Data Lists */
+        .data-list {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .data-item {
+            padding: 20px;
+            border-bottom: 1px solid var(--gray-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .data-item:hover {
+            background: var(--light);
+        }
+
+        .data-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-info {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .item-title {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .item-subtitle {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            padding: 25px 25px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            color: var(--danger);
+            transform: scale(1.1);
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        /* Notifications */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: var(--border-radius);
+            color: white;
+            font-weight: 500;
+            z-index: 1001;
+            box-shadow: var(--shadow);
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            max-width: 400px;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            background: linear-gradient(135deg, var(--success), #4895ef);
+        }
+
+        .notification.error {
+            background: linear-gradient(135deg, var(--danger), #b5179e);
+        }
+
+        .notification.warning {
+            background: linear-gradient(135deg, var(--warning), #f3722c);
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Terms & Conditions */
+        .terms-container {
+            max-height: 300px;
+            overflow-y: auto;
+            padding: 20px;
+            background: var(--light);
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            border: 1px solid var(--gray-light);
+        }
+
+        .terms-content {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: var(--gray);
+        }
+
+        .terms-content h3 {
+            color: var(--dark);
+            margin: 15px 0 8px;
+        }
+
+        .terms-content ul {
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .terms-content li {
+            margin-bottom: 5px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .college-name {
+                font-size: 1.8rem;
+            }
+            
+            .auth-form {
+                padding: 25px;
+            }
+            
+            .input-group {
+                flex-direction: column;
+            }
+            
+            .send-btn, .btn {
+                width: 100%;
+            }
+            
+            .nav-tabs, .admin-nav {
+                flex-wrap: wrap;
+            }
+            
+            .tab-btn, .nav-btn {
+                flex: 1;
+                min-width: 120px;
+                justify-content: center;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .user-info {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .user-actions {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .user-actions {
+                flex-direction: column;
+            }
+            
+            .action-btn {
+                width: 100%;
+                text-align: center;
+                justify-content: center;
+            }
+            
+            .data-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .item-actions {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-comments"></i>
+            </div>
+            <div class="college-name">BCE Bakhtiyarpur</div>
+            <div class="tagline">Secure Anonymous Chat Platform</div>
+        </div>
+
+        <!-- Notification System -->
+        <div id="notification" class="notification"></div>
+
+        <!-- Authentication Section -->
+        <div id="authSection" class="auth-section">
+            <!-- Login Form -->
+            <div class="card auth-form" id="loginForm">
+                <div class="form-title">Welcome Back! 👋</div>
+                <div class="form-group">
+                    <input type="email" class="form-input" id="loginEmail" placeholder="📧 Enter your email" required>
+                    <input type="password" class="form-input" id="loginPassword" placeholder="🔒 Enter your password" required>
+                </div>
+                <button class="btn" onclick="login()">
+                    <i class="fas fa-sign-in-alt"></i> Login to Chat
+                </button>
+                <button class="btn btn-secondary" onclick="showAdminLogin()">
+                    <i class="fas fa-user-shield"></i> Admin Login
+                </button>
+                <div class="form-toggle">
+                    <span>New here? <a class="toggle-link" onclick="showRegister()">Create an account</a></span>
+                </div>
+            </div>
+
+            <!-- Registration Form -->
+            <div class="card auth-form" id="registerForm" style="display: none;">
+                <div class="form-title">Join BCE Community! 🎓</div>
+                <div class="form-group">
+                    <input type="text" class="form-input" id="regName" placeholder="👤 Full Name" required>
+                    <input type="email" class="form-input" id="regEmail" placeholder="📧 College Email" required>
+                    <input type="password" class="form-input" id="regPassword" placeholder="🔒 Create Password" required>
+                    <input type="text" class="form-input" id="regRollNo" placeholder="🎯 Roll Number (e.g., 20C001)" required>
+                    <select class="form-select" id="regBatch" required>
+                        <option value="">📅 Select Batch</option>
+                        <option value="2020-2024">2020-2024</option>
+                        <option value="2021-2025">2021-2025</option>
+                        <option value="2022-2026">2022-2026</option>
+                        <option value="2023-2027">2023-2027</option>
+                        <option value="2024-2028">2024-2028</option>
+                    </select>
+                    <select class="form-select" id="regBranch" required>
+                        <option value="">🎓 Select Your Branch</option>
+                        <option value="cse">Computer Science & Engineering</option>
+                        <option value="ece">Electronics & Communication</option>
+                        <option value="civil">Civil Engineering</option>
+                        <option value="mech">Mechanical Engineering</option>
+                        <option value="ft">Food Technology</option>
+                        <option value="eee">Electrical & Electronics</option>
+                        <option value="iot">Internet of Things</option>
+                    </select>
+                    <div class="form-group">
+                        <label class="form-label">CAPTCHA: What is 3 + 4?</label>
+                        <input type="number" class="form-input" id="regCaptcha" placeholder="🔢 Enter the answer" required>
+                    </div>
+                </div>
+                <div class="terms-container">
+                    <div class="terms-content">
+                        <h3>Terms & Conditions</h3>
+                        <p>By creating an account, you agree to the following terms:</p>
+                        <ul>
+                            <li>Use appropriate language and maintain respectful communication</li>
+                            <li>Do not share personal information of yourself or others</li>
+                            <li>No harassment, bullying, or hate speech will be tolerated</li>
+                            <li>Respect the privacy and anonymity of other users</li>
+                            <li>Do not spam or flood the chat with messages</li>
+                            <li>Report any inappropriate content to administrators</li>
+                            <li>Administrators reserve the right to remove any content or user</li>
+                            <li>Your roll number will be verified with your selected branch</li>
+                        </ul>
+                        <p><strong>Violation of these terms may result in account suspension.</strong></p>
+                    </div>
+                </div>
+                <div class="checkbox-label">
+                    <input type="checkbox" id="agreeTerms" required>
+                    <label for="agreeTerms">I agree to the Terms & Conditions</label>
+                </div>
+                <button class="btn btn-success" onclick="register()">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </button>
+                <div class="form-toggle">
+                    <span>Already have an account? <a class="toggle-link" onclick="showLogin()">Sign in here</a></span>
+                </div>
+            </div>
+
+            <!-- Admin Login Form -->
+            <div class="card auth-form" id="adminLoginForm" style="display: none;">
+                <div class="form-title">Admin Access 🔐</div>
+                <div class="form-group">
+                    <input type="email" class="form-input" id="adminEmail" placeholder="📧 Admin Email" required>
+                    <input type="password" class="form-input" id="adminPassword" placeholder="🔒 Admin Password" required>
+                </div>
+                <button class="btn" onclick="adminLogin()">
+                    <i class="fas fa-shield-alt"></i> Access Admin Panel
+                </button>
+                <div class="form-toggle">
+                    <span>Student login? <a class="toggle-link" onclick="showLogin()">Click here</a></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics -->
+        <div class="stats-grid" id="statsSection" style="display: none;">
+            <div class="card stat-card">
+                <div class="stat-number" id="onlineCount">0</div>
+                <div class="stat-label">👥 Online Now</div>
+            </div>
+            <div class="card stat-card">
+                <div class="stat-number" id="messageCount">0</div>
+                <div class="stat-label">💬 Total Messages</div>
+            </div>
+            <div class="card stat-card">
+                <div class="stat-number" id="userCount">0</div>
+                <div class="stat-label">👤 Registered Users</div>
+            </div>
+            <div class="card stat-card">
+                <div class="stat-number">8</div>
+                <div class="stat-label">🎓 Departments</div>
+            </div>
+        </div>
+
+        <!-- Student Dashboard -->
+        <div id="studentDashboard" class="dashboard-section">
+            <div class="card">
+                <div class="dashboard-header">
+                    <div class="user-info">
+                        <div class="user-details">
+                            <i class="fas fa-user-circle"></i> Welcome, <span id="userName">Student</span>
+                        </div>
+                        <div class="user-actions">
+                            <button class="action-btn" onclick="showContactAdmin()">
+                                <i class="fas fa-headset"></i> Contact Admin
+                            </button>
+                            <button class="action-btn btn-danger" onclick="logout()">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Tabs -->
+                <div class="nav-tabs">
+                    <button class="tab-btn active" data-tab="confession">
+                        <i class="fas fa-heart"></i> Confession Chat
+                    </button>
+                    <button class="tab-btn" data-tab="anonymous">
+                        <i class="fas fa-user-secret"></i> Anonymous Chat
+                    </button>
+                    <button class="tab-btn" data-tab="public">
+                        <i class="fas fa-users"></i> Public Chat
+                    </button>
+                    <button class="tab-btn" data-tab="announcements">
+                        <i class="fas fa-bullhorn"></i> Announcements
+                    </button>
+                    <button class="tab-btn" data-tab="files">
+                        <i class="fas fa-file-upload"></i> File Sharing
+                    </button>
+                </div>
+
+                <!-- Confession Chat -->
+                <div class="content-section active" id="confessionContent">
+                    <div class="section-title">
+                        <i class="fas fa-heart"></i> Confession Chat
+                        <span style="font-size: 0.9rem; color: var(--gray); margin-left: auto;">Your identity is protected</span>
+                    </div>
+                    <div class="messages-container" id="confessionMessages">
+                        <div class="message welcome-message">
+                            <div class="message-header">
+                                <span class="message-user"><i class="fas fa-robot"></i> System</span>
+                                <span class="message-time">Just now</span>
+                            </div>
+                            <div class="message-text">
+                                💖 Welcome to Confession Chat! This is a safe space to share your thoughts, 
+                                feelings, and confessions anonymously. Your identity is completely protected. 
+                                Be respectful and kind to others. Let your heart speak! 💌
+                            </div>
+                        </div>
+                    </div>
+                    <div class="input-section">
+                        <div class="chat-options">
+                            <div class="option-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="confessionAnonymous" checked>
+                                    <span>Post Anonymously</span>
+                                </label>
+                            </div>
+                            <select class="form-select" id="confessionDepartment" style="width: auto;">
+                                <option value="all">🌐 All Departments</option>
+                                <option value="cse">💻 CSE</option>
+                                <option value="ece">📡 ECE</option>
+                                <option value="civil">🏗️ CIVIL</option>
+                                <option value="mech">⚙️ MECH</option>
+                                <option value="eee">⚡ EEE</option>
+                                <option value="ft">🍎 FT</option>
+                                <option value="iot">🌐 IOT</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <textarea class="message-input" id="confessionInput" 
+                                      placeholder="💖 Share your confession here... (Be respectful and kind)" 
+                                      maxlength="1000"></textarea>
+                            <button class="btn send-btn" onclick="sendConfessionMessage()">
+                                <i class="fas fa-paper-plane"></i> Send
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Anonymous Chat -->
+                <div class="content-section" id="anonymousContent">
+                    <div class="section-title">
+                        <i class="fas fa-user-secret"></i> Anonymous Chat
+                        <span style="font-size: 0.9rem; color: var(--gray); margin-left: auto;">Complete anonymity</span>
+                    </div>
+                    <div class="messages-container" id="anonymousMessages">
+                        <div class="message welcome-message">
+                            <div class="message-header">
+                                <span class="message-user"><i class="fas fa-robot"></i> System</span>
+                                <span class="message-time">Just now</span>
+                            </div>
+                            <div class="message-text">
+                                🕵️ Welcome to Anonymous Chat! Here you can discuss anything while maintaining 
+                                complete anonymity. Remember to follow community guidelines and respect others. 
+                                Your privacy is our priority! 🔒
+                            </div>
+                        </div>
+                    </div>
+                    <div class="input-section">
+                        <div class="chat-options">
+                            <select class="form-select" id="anonymousDepartment" style="width: auto;">
+                                <option value="all">🌐 All Departments</option>
+                                <option value="cse">💻 CSE</option>
+                                <option value="ece">📡 ECE</option>
+                                <option value="civil">🏗️ CIVIL</option>
+                                <option value="mech">⚙️ MECH</option>
+                                <option value="eee">⚡ EEE</option>
+                                <option value="ft">🍎 FT</option>
+                                <option value="iot">🌐 IOT</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <textarea class="message-input" id="anonymousInput" 
+                                      placeholder="🕵️ Type your anonymous message here..." 
+                                      maxlength="1000"></textarea>
+                            <button class="btn send-btn" onclick="sendAnonymousMessage()">
+                                <i class="fas fa-paper-plane"></i> Send
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Public Chat -->
+                <div class="content-section" id="publicContent">
+                    <div class="section-title">
+                        <i class="fas fa-users"></i> Public Chat
+                        <span style="font-size: 0.9rem; color: var(--gray); margin-left: auto;">Your name will be shown</span>
+                    </div>
+                    <div class="messages-container" id="publicMessages">
+                        <div class="message welcome-message">
+                            <div class="message-header">
+                                <span class="message-user"><i class="fas fa-robot"></i> System</span>
+                                <span class="message-time">Just now</span>
+                            </div>
+                            <div class="message-text">
+                                👋 Welcome to Public Chat! This is where you can have open conversations with 
+                                your name visible to others. Great for academic discussions, group projects, 
+                                and community interactions. Let's build a strong community together! 💪
+                            </div>
+                        </div>
+                    </div>
+                    <div class="input-section">
+                        <div class="chat-options">
+                            <select class="form-select" id="publicDepartment" style="width: auto;">
+                                <option value="all">🌐 All Departments</option>
+                                <option value="cse">💻 CSE</option>
+                                <option value="ece">📡 ECE</option>
+                                <option value="civil">🏗️ CIVIL</option>
+                                <option value="mech">⚙️ MECH</option>
+                                <option value="eee">⚡ EEE</option>
+                                <option value="ft">🍎 FT</option>
+                                <option value="iot">🌐 IOT</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <textarea class="message-input" id="publicInput" 
+                                      placeholder="👋 Type your public message here..." 
+                                      maxlength="1000"></textarea>
+                            <button class="btn send-btn" onclick="sendPublicMessage()">
+                                <i class="fas fa-paper-plane"></i> Send
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Announcements -->
+                <div class="content-section" id="announcementsContent">
+                    <div class="section-title">
+                        <i class="fas fa-bullhorn"></i> College Announcements
+                    </div>
+                    <div class="messages-container" id="announcementsList">
+                        <div class="message">
+                            <div class="message-header">
+                                <span class="message-user"><i class="fas fa-university"></i> College Administration</span>
+                                <span class="message-time">Today</span>
+                            </div>
+                            <div class="message-text">
+                                📢 Welcome to BCE Bakhtiyarpur Chat Platform! This is the official space for 
+                                college announcements, updates, and important information. Stay tuned for 
+                                the latest news from the administration.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- File Sharing -->
+                <div class="content-section" id="filesContent">
+                    <div class="section-title">
+                        <i class="fas fa-file-upload"></i> File Sharing
+                    </div>
+                    <div class="input-section">
+                        <div class="form-group">
+                            <label class="form-label">Upload File</label>
+                            <input type="file" class="form-input" id="fileInput" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png">
+                        </div>
+                        <div class="form-group">
+                            <select class="form-select" id="fileDepartment">
+                                <option value="general">🌐 General</option>
+                                <option value="cse">💻 CSE</option>
+                                <option value="ece">📡 ECE</option>
+                                <option value="civil">🏗️ CIVIL</option>
+                                <option value="mech">⚙️ MECH</option>
+                                <option value="eee">⚡ EEE</option>
+                                <option value="ft">🍎 FT</option>
+                                <option value="iot">🌐 IOT</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-success" onclick="uploadFile()">
+                            <i class="fas fa-upload"></i> Upload File
+                        </button>
+                    </div>
+                    <div class="messages-container" id="filesList">
+                        <div class="message">
+                            <div class="message-header">
+                                <span class="message-user"><i class="fas fa-info-circle"></i> Information</span>
+                                <span class="message-time">Today</span>
+                            </div>
+                            <div class="message-text">
+                                📁 You can share study materials, notes, and other academic files here. 
+                                Maximum file size: 10MB. Supported formats: PDF, DOC, DOCX, JPG, PNG.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Panel -->
+        <div id="adminPanel" class="dashboard-section">
+            <div class="card">
+                <div class="dashboard-header">
+                    <div class="user-info">
+                        <div class="user-details">
+                            <i class="fas fa-shield-alt"></i> Admin Panel - <span id="adminName">Administrator</span>
+                        </div>
+                        <div class="user-actions">
+                            <button class="action-btn" onclick="showAnnouncementModal()">
+                                <i class="fas fa-bullhorn"></i> New Announcement
+                            </button>
+                            <button class="action-btn btn-danger" onclick="logout()">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-nav">
+                    <button class="nav-btn active" onclick="showAdminSection('dashboard')">
+                        <i class="fas fa-tachometer-alt"></i> Dashboard
+                    </button>
+                    <button class="nav-btn" onclick="showAdminSection('users')">
+                        <i class="fas fa-users"></i> Users
+                    </button>
+                    <button class="nav-btn" onclick="showAdminSection('messages')">
+                        <i class="fas fa-comments"></i> Messages
+                    </button>
+                    <button class="nav-btn" onclick="showAdminSection('reports')">
+                        <i class="fas fa-flag"></i> Reports
+                    </button>
+                    <button class="nav-btn" onclick="showAdminSection('contacts')">
+                        <i class="fas fa-envelope"></i> Contacts
+                    </button>
+                    <button class="nav-btn" onclick="showAdminSection('files')">
+                        <i class="fas fa-file"></i> Files
+                    </button>
+                </div>
+
+                <!-- Dashboard Section -->
+                <div class="content-section active" id="dashboardSection">
+                    <div class="section-title">📊 Dashboard Overview</div>
+                    <div class="stats-grid">
+                        <div class="card stat-card">
+                            <div class="stat-number" id="totalUsers">0</div>
+                            <div class="stat-label">👥 Total Users</div>
+                        </div>
+                        <div class="card stat-card">
+                            <div class="stat-number" id="totalMessages">0</div>
+                            <div class="stat-label">💬 Total Messages</div>
+                        </div>
+                        <div class="card stat-card">
+                            <div class="stat-number" id="activeMessages">0</div>
+                            <div class="stat-label">📝 Active Messages</div>
+                        </div>
+                        <div class="card stat-card">
+                            <div class="stat-number" id="pendingContacts">0</div>
+                            <div class="stat-label">📞 Pending Contacts</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Users Section -->
+                <div class="content-section" id="usersSection">
+                    <div class="section-title">👥 User Management</div>
+                    <div class="data-list" id="usersList">
+                        <div class="data-item">
+                            <div class="item-info">
+                                <div class="item-title">Loading users...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Messages Section -->
+                <div class="content-section" id="messagesSectionAdmin">
+                    <div class="section-title">💬 Message Management</div>
+                    <div class="data-list" id="messagesListAdmin">
+                        <div class="data-item">
+                            <div class="item-info">
+                                <div class="item-title">Loading messages...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reports Section -->
+                <div class="content-section" id="reportsSection">
+                    <div class="section-title">🚩 Reported Messages</div>
+                    <div class="data-list" id="reportsList">
+                        <div class="data-item">
+                            <div class="item-info">
+                                <div class="item-title">No reported messages</div>
+                                <div class="item-subtitle">All clear! No messages have been reported yet.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contacts Section -->
+                <div class="content-section" id="contactsSection">
+                    <div class="section-title">📞 Contact Messages</div>
+                    <div class="data-list" id="contactsList">
+                        <div class="data-item">
+                            <div class="item-info">
+                                <div class="item-title">No contact messages</div>
+                                <div class="item-subtitle">No students have contacted admin yet.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Files Section -->
+                <div class="content-section" id="filesSectionAdmin">
+                    <div class="section-title">📁 File Management</div>
+                    <div class="data-list" id="filesListAdmin">
+                        <div class="data-item">
+                            <div class="item-info">
+                                <div class="item-title">No files uploaded</div>
+                                <div class="item-subtitle">No files have been shared yet.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Admin Modal -->
+    <div class="modal" id="contactModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Contact Administration 📞</div>
+                <button class="modal-close" onclick="hideContactAdmin()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <input type="text" class="form-input" id="contactName" placeholder="👤 Your Name" required>
+                    <input type="tel" class="form-input" id="contactPhone" placeholder="📱 Phone Number" required>
+                    <textarea class="form-textarea" id="contactMessage" 
+                              placeholder="💬 Describe your issue or question..." required></textarea>
+                </div>
+                <button class="btn" onclick="sendContactMessage()">
+                    <i class="fas fa-paper-plane"></i> Send to Admin
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Announcement Modal -->
+    <div class="modal" id="announcementModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Create Announcement 📢</div>
+                <button class="modal-close" onclick="hideAnnouncementModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <input type="text" class="form-input" id="announcementTitle" placeholder="📝 Announcement Title" required>
+                    <textarea class="form-textarea" id="announcementMessage" 
+                              placeholder="💬 Announcement content..." required></textarea>
+                    <select class="form-select" id="announcementDepartment">
+                        <option value="all">🌐 All Departments</option>
+                        <option value="cse">💻 CSE</option>
+                        <option value="ece">📡 ECE</option>
+                        <option value="civil">🏗️ CIVIL</option>
+                        <option value="mech">⚙️ MECH</option>
+                        <option value="eee">⚡ EEE</option>
+                        <option value="ft">🍎 FT</option>
+                        <option value="iot">🌐 IOT</option>
+                    </select>
+                </div>
+                <button class="btn btn-success" onclick="sendAnnouncement()">
+                    <i class="fas fa-bullhorn"></i> Publish Announcement
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reply Modal -->
+    <div class="modal" id="replyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Reply to Message 💬</div>
+                <button class="modal-close" onclick="hideReplyModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <div id="replyOriginalMessage" style="padding: 15px; background: var(--light); border-radius: var(--border-radius); margin-bottom: 15px;"></div>
+                    <textarea class="form-textarea" id="replyMessage" 
+                              placeholder="💬 Type your reply..." required></textarea>
+                    <div class="checkbox-label">
+                        <input type="checkbox" id="replyAnonymous">
+                        <label for="replyAnonymous">Reply Anonymously</label>
+                    </div>
+                </div>
+                <button class="btn" onclick="sendReply()">
+                    <i class="fas fa-reply"></i> Send Reply
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =============================================
+        // CONFIGURATION & CONSTANTS
+        // =============================================
+        const CONFIG = {
+            SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbzALB6k7AR3qqRGY3-9_JcYlUCl8_OHHm5KXkeVepS9mJfeZp4KNsO1ezVF7vNdvkKQ/exec',
+            SESSION_DURATION: 24 * 60 * 60 * 1000,
+            AUTO_REFRESH: 3000,
+            MAX_MESSAGE_LENGTH: 1000
+        };
+
+        // =============================================
+        // GLOBAL VARIABLES
+        // =============================================
+        let currentUser = null;
+        let userToken = '';
+        let refreshInterval = null;
+        let currentTab = 'confession';
+        let currentReplyMessageId = null;
+
+        // =============================================
+        // UTILITY FUNCTIONS
+        // =============================================
+        
+        // Show notification
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check' : type === 'error' ? 'exclamation-triangle' : 'info-circle'}"></i>
+                ${message}
+            `;
+            notification.className = `notification ${type} show`;
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 4000);
+        }
+
+        // Format time
+        function formatTime(date) {
+            if (!date) return 'Just now';
+            const d = new Date(date);
+            const now = new Date();
+            const diff = now - d;
+            
+            if (diff < 60000) return 'Just now';
+            if (diff < 3600000) return Math.floor(diff / 60000) + 'm ago';
+            if (diff < 86400000) return Math.floor(diff / 3600000) + 'h ago';
+            
+            return d.toLocaleDateString('en-IN') + ' ' + d.toLocaleTimeString('en-IN', { 
+                hour: '2-digit', 
+                minute: '2-digit'
+            });
+        }
+
+        // =============================================
+        // AUTHENTICATION FUNCTIONS
+        // =============================================
+
+        // Show/hide forms
+        function showLogin() {
+            document.getElementById('loginForm').style.display = 'block';
+            document.getElementById('registerForm').style.display = 'none';
+            document.getElementById('adminLoginForm').style.display = 'none';
+        }
+
+        function showRegister() {
+            document.getElementById('loginForm').style.display = 'none';
+            document.getElementById('registerForm').style.display = 'block';
+            document.getElementById('adminLoginForm').style.display = 'none';
+        }
+
+        function showAdminLogin() {
+            document.getElementById('loginForm').style.display = 'none';
+            document.getElementById('registerForm').style.display = 'none';
+            document.getElementById('adminLoginForm').style.display = 'block';
+        }
+
+        // User Registration
+        async function register() {
+            const userData = {
+                name: document.getElementById('regName').value.trim(),
+                email: document.getElementById('regEmail').value.trim(),
+                password: document.getElementById('regPassword').value,
+                rollno: document.getElementById('regRollNo').value.trim().toUpperCase(),
+                batch: document.getElementById('regBatch').value,
+                branch: document.getElementById('regBranch').value,
+                captcha: document.getElementById('regCaptcha').value
+            };
+
+            // Validation
+            if (!userData.name || !userData.email || !userData.password || !userData.rollno || !userData.batch || !userData.branch || !userData.captcha) {
+                showNotification('Please fill all fields', 'error');
+                return;
+            }
+
+            if (!document.getElementById('agreeTerms').checked) {
+                showNotification('Please agree to the Terms & Conditions', 'error');
+                return;
+            }
+
+            try {
+                const formData = new FormData();
+                Object.keys(userData).forEach(key => {
+                    formData.append(key, userData[key]);
+                });
+                formData.append('action', 'register');
+
+                showNotification('Creating your account...', 'warning');
+
+                const response = await fetch(CONFIG.SCRIPT_URL, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (data.status === 'success') {
+                    showNotification('Account created successfully! Please login.', 'success');
+                    showLogin();
+                    // Clear form
+                    document.getElementById('regName').value = '';
+                    document.getElementById('regEmail').value = '';
+                    document.getElementById('regPassword').value = '';
+                    document.getElementById('regRollNo').value = '';
+                    document.getElementById('regBatch').value = '';
+                    document.getElementById('regBranch').value = '';
+                    document.getElementById('regCaptcha').value = '';
+                    document.getElementById('agreeTerms').checked = false;
+                } else {
+                    showNotification('Error: ' + data.message, 'error');
+                }
+            } catch (error) {
+                showNotification('Network error. Please check your connection.', 'error');
+                console.error('Registration error:', error);
+            }
+        }
+
+        // User Login
+        async function login() {
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+
+            if (!email || !password) {
+                showNotification('Please enter email and password', 'error');
+                return;
+            }
+
+            try {
+                const formData = new FormData();
+                formData.append('email', email);
+                formData.append('password', password);
+                formData.append('action', 'login');
+
+                showNotification('Logging you in...', 'warning');
+
+                const response = await fetch(CONFIG.SCRIPT_URL, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (data.status === 'success') {
+                    currentUser = data.data.user;
+                    userToken = data.data.token;
+                    localStorage.setItem('userToken', userToken);
+                    localStorage.setItem('userData', JSON.stringify(currentUser));
+                    showNotification(`Welcome back, ${currentUser.name}!`, 'success');
+                    showStudentDashboard();
+                } else {
+                    showNotification('Error: ' + data.message, 'error');
+                }
+            } catch (error) {
+                showNotification('Network error. Please check your connection.', 'error');
+                console.error('Login error:', error);
+            }
+        }
+
+        // Admin Login
+        async function adminLogin() {
+            const email = document.getElementById('adminEmail').value.trim();
+            const password = document.getElementById('adminPassword').value;
+
+            if (!email || !password) {
+                showNotification('Please enter admin credentials', 'error');
+                return;
+            }
+
+            try {
+                const formData = new FormData();
+                formData.append('email', email);
+                formData.append('password', password);
+                formData.append('action', 'admin_login');
+
+                showNotification('Accessing admin panel...', 'warning');
+
+                const response = await fetch(CONFIG.SCRIPT_URL, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (data.status === 'success') {
+                    currentUser = data.data.user;
+                    userToken = data.data.token;
+                    localStorage.setItem('userToken', userToken);
+                    localStorage.setItem('userData', JSON.stringify(currentUser));
+                    showNotification(`Admin access granted!`, 'success');
+                    showAdminPanel();
+                } else {
+                    showNotification('Error: ' + data.message, 'error');
+                }
+            } catch (error) {
+                showNotification('Network error. Please check your connection.', 'error');
+                console.error('Admin login error:', error);
+            }
+        }
+
+        // =============================================
+        // INTERFACE MANAGEMENT
+        // =============================================
+
+        function showStudentDashboard() {
+            document.getElementById('authSection').style.display = 'none';
+            document.getElementById('statsSection').style.display = 'grid';
+            document.getElementById('studentDashboard').style.display = 'block';
+            document.getElementById('adminPanel').style.display = 'none';
+            document.getElementById('userName').textContent = currentUser.name;
+            
+            // Start auto-refresh
+            startAutoRefresh();
+            loadAllData();
+        }
+
+        function showAdminPanel() {
+            document.getElementById('authSection').style.display = 'none';
+            document.getElementById('statsSection').style.display = 'grid';
+            document.getElementById('studentDashboard').style.display = 'none';
+            document.getElementById('adminPanel').style.display = 'block';
+            document.getElementById('adminName').textContent = currentUser.name;
+            
+            // Stop auto-refresh for chat
+            stopAutoRefresh();
+            loadAdminDashboard();
+        }
+
+        function logout() {
+            currentUser = null;
+            userToken = '';
+            localStorage.removeItem('userToken');
+            localStorage.removeItem('userData');
+            stopAutoRefresh();
+            
+            document.getElementById('authSection').style.display = 'block';
+            document.getElementById('statsSection').style.display = 'none';
+            document.getElementById('studentDashboard').style.display = 'none';
+            document.getElementById('adminPanel').style.display = 'none';
+            
+            showNotification('Logged out successfully', 'success');
+            showLogin();
+        }
+
+        // =============================================
+        // TAB MANAGEMENT
+        // =============================================
+
+        // Initialize tab system
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tab switching for student dashboard
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const tab = this.dataset.tab;
+                    switchTab(tab);
+                });
+            });
+
+            // Enter key for message inputs
+            document.getElementById('confessionInput')?.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    sendConfessionMessage();
+                }
+            });
+
+            document.getElementById('anonymousInput')?.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    sendAnonymousMessage();
+                }
+            });
+
+            document.getElementById('publicInput')?.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    sendPublicMessage();
+                }
+            });
+        });
+
+        function switchTab(tab) {
+            currentTab = tab;
+            
+            // Update active tab button
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`[data-tab="${tab}"]`).classList.add('active');
+            
+            // Show active content
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(`${tab}Content`).classList.add('active');
+            
+            // Load data for the tab
+            if (tab === 'announcements') {
+                loadAnnouncements();
+            } else if (tab === 'files') {
+                loadFiles();
+            } else {
+                loadMessagesForTab(tab);
+            }
+        }
+
+        // =============================================
+        // MESSAGE FUNCTIONS
+        // =============================================
+
+        async function sendConfessionMessage() {
+            const message = document.getElementById('confessionInput').value.trim();
+            const department = document.getElementById('confessionDepartment').value;
+            const isAnonymous = document.getElementById('confessionAnonymous').checked;
+
+            await sendMessage(message, department, 'confession', isAnonymous, 'confessionInput', 'confessionMessages');
+        }
+
+        async function sendAnonymousMessage() {
+            const message = document.getElementById('anonymousInput').value.trim();
+            const department = document.getElementById('anonymousDepartment').value;
+
+            await sendMessage(message, department, 'anonymous', true, 'anonymousInput', 'anonymousMessages');
+        }
+
+        async function sendPublicMessage() {
+            const message = document.getElementById('publicInput').value.trim();
+            const department = document.getElementById('publicDepartment').value;
+
+            await sendMessage(message, department, 'public', false, 'publicInput', 'publicMessages');
+        }
+
+        async function sendMessage(message, department, messageType, isAnonymous, inputId, messagesContainerId) {
+            if (!message) {
+                showNotification('Please enter a message', 'error');
+                return;
+            }
+
+            if (message.length > CONFIG.MAX_MESSAGE_LENGTH) {
+                showNotification(`Message too long (max ${CONFIG.MAX_MESSAGE_LENGTH} characters)`, 'error');
+                return;
+            }
+
+            if (!userToken) {
+                showNotification('Please login first', 'error');
+                return;
+            }
+
+            try {
+                const formData = new FormData();
+                formData.append('action', 'send_message');
+                formData.append('message', message);
+                formData.append('department', department);
+                formData.append('message_type', messageType);
+                formData.append('is_anonymous', isAnonymous);
+                formData.append('token', userToken);
+
+                const response = await fetch(CONFIG.SCRIPT_URL, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (data.status === 'success') {
+                    document.getElementById(inputId).value = '';
+                    showNotification('Message sent successfully!', 'success');
+                    loadMessagesForTab(currentTab);
+                } else {
+                    showNotification('Error: ' + data.message, 'error');
+                }
+            } catch (error) {
+                showNotification('Network error. Please try again.', 'error');
+                console.error('Send message error:', error);
+            }
+        }
+
+        async function loadMessagesForTab(tab) {
+            try {
+                const response = await fetch(CONFIG.SCRIPT_URL + '?action=get_messages');
+                const data = await response.json();
+
+                if (data.status === 'success') {
+                    displayMessages(data.messages, tab);
+                }
+            } catch (error) {
+                console.error('Error loading messages:', error);
+            }
+        }
+
+        function displayMessages(messages, tab) {
+            const containerId = `${tab}Messages`;
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            // Filter messages by type and department
+            const filteredMessages = messages.filter(msg => {
+                if (tab === 'confession') return msg.type === 'confession';
+                if (tab === 'anonymous') return msg.type === 'anonymous' || (msg.is_anonymous && msg.type !== 'confession');
+                if (tab === 'public') return !msg.is_anonymous && msg.type !== 'confession';
+                return true;
+            });
+
+            if (filteredMessages.length === 0) {
+                container.innerHTML = `
+                    <div class="message">
+                        <div class="message-text">
+                            📝 No messages yet. Be the first to start the conversation!
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filteredMessages.map(msg => `
+                <div class="message">
+                    <div class="message-header">
+                        <span class="message-user">
+                            <i class="fas fa-${msg.is_anonymous ? 'user-secret' : 'user'}"></i>
+                            ${msg.is_anonymous ? 'Anonymous' : (msg.user === currentUser?.email ? 'You' : msg.user)}
+                        </span>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <span class="message-time">${msg.time}</span>
+                            <span class="message-department">${msg.department.toUpperCase()}</span>
+                        </div>
+                    </div>
+                    <div class="message-text">${msg.message}</div>
+                    <div class="message-actions">
+                        <button class="like-btn ${msg.liked ? 'liked' : ''}" onclick="likeMessage(${msg.id})">
+                            <i class="fas fa-heart"></i> ${msg.likes || 0}
+                        </button>
+                        <button class="reply-btn" onclick="showReplyModal(${msg.id}, '${msg.message}')">
+                            <i class="fas fa-reply"></i> Reply
+                        </button>
+                        <button class="report-btn" onclick="reportMessage(${msg.id})">
+                            <i class="fas fa-flag"></i> Report
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            // Scroll to bottom
+            container.scrollTop = container.scrollHeight;
+        }
+
+        // =============================================
+        // MESSAGE ACTIONS
+        // =============================================
+
+        async function likeMessage(messageId) {
+            if (!userToken) {
+                showNotification('Please login first', 'error');
+                return;
+            }
+
+            try {
+                const formData = new FormData();
+                formData.append('action', 'like_message');
+                formData.append('message_id', messageId);
+                formData.append('token', userToken);
+
+                const response = await fetch(CONFIG.SCRIPT_URL, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (data.status === 'success') {
+                    showNotification('Message liked!', 'success');
+                    loadMessagesForTab(currentTab);
+                } else {
+                    showNotification('Error: ' + data.message, 'error');
+                }
+            } catch (error) {
+                showNotification('Network error. Please try again.', 'error');
+            }
+        }
+
+        function showReplyModal(messageId, originalMessage) {
+            currentReplyMessageId = messageId;
+            document.getElementById('replyOriginalMessage').textContent = originalMessage;
+            document.getElementById('replyModal').classList.add('active');
+        }
+
+        function hideReplyModal() {
+            document.getElementById('replyModal').classList.remove('active');
+            currentReplyMessageId = null;
+        }
+
+        async function sendReply() {
+            const message = document.getElementById('replyMessage').value.trim();
+            const isAnonymous = document.getElementById('replyAnonymous').checked;
+
+            if (!message) {
+                showNotification('Please enter a reply message', 'error');
+                return;
+            }
+
+            if (!currentReplyMessageId) {
+                showNotification('No message selected for reply', 'error');
+                return;
+            }
+
+            try {
+                const formData = new FormData();
+                formData.append('action', 'reply_message');
+                formData.append('message', message);
+                formData.append('parent_id', currentReplyMessageId);
+                formData.append('is_anonymous', isAnonymous);
+                formData.append('token', userToken);
+
+                const response = await fetch(CONFIG.SCRIPT_URL, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (data.status === 'success') {
+                    showNotification('Reply sent successfully!', 'success');
+                    hideReplyModal();
+                    document.getElementById('replyMessage').value = '';
+                    loadMessagesForTab(currentTab);
+                } else {
+                    showNotification('Error: ' + data.message, 'error');
+                }
+            } catch (error) {
+                showNotification('Network error. Please try again.', 'error');
+            }
+        }
+
+        async function reportMessage(messageId) {
+            const reason = prompt('Why are you reporting this message?\n\nOptions: spam, inappropriate, harassment, other');
+            if (!reason) return;
+
+            try {
+                const formData = new FormData();
+                formData.append('action', 'report_message');
+                formData.append('message_id', messageId);
+                formData.append('reason', reason);
+
+                const response = await fetch(CONFIG.SCRIPT_URL, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (data.status === 'success') {
+                    showNotification('Message reported successfully! Admin will review it.', 'success');
+                } else {
+                    showNotification('Error: ' + data.message, 'error');
+                }
+            } catch (error) {
+                showNotification('Network error. Please try again.', 'error');
+            }
+        }
+
+        // =============================================
+        // ANNOUNCEMENTS & FILES
+        // =============================================
+
+        async function loadAnnouncements() {
+            try {
+                const response = await fetch(CONFIG.SCRIPT_URL + '?action=get_announcements');
+                const data = await response.json();
+
+                if (data.status === 'success') {
+                    const container = document.getElementById('announcementsList');
+                    container.innerHTML = data.announcements.map(ann => `
+                        <div class="message">
+                            <div class="message-header">
+                                <span class="message-user"><i class="fas fa-university"></i> College Administration</span>
+                                <span class="message-time">${ann.time}</span>
+                            </div>
+                            <div class="message-text">
+                                <strong>${ann.title}</strong><br>
+                                ${ann.message}
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            } catch (error) {
+                console.error('Error loading announcements:', error);
+            }
+        }
+
+        async function loadFiles() {
+            try {
+                const response = await fetch(CONFIG.SCRIPT_URL + '?action=get_files');
+                const data = await response.json();
+
+                if (data.status === 'success') {
+                    const container = document.getElementById('filesList');
+                    container.innerHTML = data.files.map(file => `
+                        <div class="message">
+                            <div class="message-header">
+                                <span class="message-user"><i class="fas fa-file"></i> ${file.uploaded_by}</span>
+                                <span class="message-time">${file.time}</span>
+                            </div>
+                            <div class="message-text">
+                                <strong>${file.name}</strong><br>
+                                Size: ${file.size} • Department: ${file.department.toUpperCase()}
+                            </div>
+                            <div class="message-actions">
+                                <button class="btn btn-sm" onclick="window.open('${file.url}', '_blank')">
+                                    <i class="fas fa-download"></i> Download
+                                </button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            } catch (error) {
+                console.error('Error loading files:', error);
+            }
+        }
+
+        async function uploadFile() {
+            const fileInput = document.getElementById('fileInput');
+            const department = document.getElementById('fileDepartment').value;
+
+            if (!fileInput.files.length) {
+                showNotification('Please select a file to upload', 'error');
+                return;
+            }
+
+            const file = fileInput.files[0];
+            if (file.size > 10 * 1024 * 1024) { // 10MB limit
+                showNotification('File size too large (max 10MB)', 'error');
+                return;
+            }
+
+            try {
+                const reader = new FileReader();
+                reader.onload = async function(e) {
+                    const base64 = e.target.result.split(',')[1];
+                    
+                    const formData = new FormData();
+                    formData.append('action', 'upload_file');
+                    formData.append('file_name', file.name);
+                    formData.append('file_data', base64);
+                    formData.append('department', department);
+                    formData.append('token', userToken);
+
+                    showNotification('Uploading file...', 'warning');
+
+                    const response = await fetch(CONFIG.SCRIPT_URL, {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    const data = await response.json();
+
+                    if (data.status === 'success') {
+                        showNotification('File uploaded successfully!', 'success');
+                        fileInput.value = '';
+                        loadFiles();
+                    } else {
+                        showNotification('Error: ' + data.message, 'error');
+                    }
+                };
+                reader.readAsDataURL(file);
+            } catch (error) {
+                showNotification('File upload failed', 'error');
+                console.error('Upload error:', error);
+            }
+        }
+
+        // =============================================
+        // CONTACT ADMIN FUNCTIONS
+        // =============================================
+
+        function showContactAdmin() {
+            document.getElementById('contactModal').classList.add('active');
+        }
+
+        function hideContactAdmin() {
+            document.getElementById('contactModal').classList.remove('active');
+        }
+
+        async function sendContactMessage() {
+            const name = document.getElementById('contactName').value.trim();
+            const phone = document.getElementById('contactPhone').value.trim();
+            const message = document.getElementById('contactMessage').value.trim();
+
+            if (!name || !phone || !message) {
+                showNotification('Please fill all fields', 'error');
+                return;
+            }
+
+            try {
+                const formData = new FormData();
+                formData.append('action', 'contact_admin');
+                formData.append('name', name);
+                formData.append('phone', phone);
+                formData.append('email', currentUser.email);
+                formData.append('message', message);
+
+                const response = await fetch(CONFIG.SCRIPT_URL, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (data.status === 'success') {
+                    showNotification('Message sent to admin successfully! They will contact you soon.', 'success');
+                    hideContactAdmin();
+                    // Clear form
+                    document.getElementById('contactName').value = '';
+                    document.getElementById('contactPhone').value = '';
+                    document.getElementById('contactMessage').value = '';
+                } else {
+                    showNotification('Error: ' + data.message, 'error');
+                }
+            } catch (error) {
+                showNotification('Network error. Please try again.', 'error');
+            }
+        }
+
+        // =============================================
+        // ADMIN PANEL FUNCTIONS
+        // =============================================
+
+        function showAdminSection(section) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+            
+            // Remove active from all nav buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected section and activate button
+            document.getElementById(section + 'Section').classList.add('active');
+            event.target.classList.add('active');
+            
+            // Load section data
+            switch(section) {
+                case 'dashboard':
+                    loadAdminDashboard();
+                    break;
+                case 'users':
+                    loadUsers();
+                    break;
+                case 'messages':
+                    loadAdminMessages();
+                    break;
+                case 'reports':
+                    loadReports();
+                    break;
+                case 'contacts':
+                    loadContacts();
+                    break;
+                case 'files':
+                    loadAdminFiles();
+                    break;
+            }
+        }
+
+        async function loadAdminDashboard() {
+            try {
+                const formData = new FormData();
+                formData.append('action', 'get_stats');
+                formData.append('token', userToken);
+
+                const response = await fetch(CONFIG.SCRIPT_URL, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (data.status === 'success') {
+                    const stats = data.data.stats;
+                    document.getElementById('totalUsers').textContent = stats.total_users;
+                    document.getElementById('totalMessages').textContent = stats.total_messages;
+                    document.getElementById('activeMessages').textContent = stats.active_messages;
+                    document.getElementById('pendingContacts').textContent = stats.pending_contacts;
+                }
+            } catch (error) {
+                console.error('Error loading dashboard:', error);
+            }
+        }
+
+        async function loadUsers() {
+            try {
+                const formData = new FormData();
+                formData.append('action', 'get_users');
+                formData.append('token', userToken);
+
+                const response = await fetch(CONFIG.SCRIPT_URL, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (data.status === 'success') {
+                    const usersList = document.getElementById('usersList');
+                    usersList.innerHTML = data.data.users.map(user => `
+                        <div class="data-item">
+                            <div class="item-info">
+                                <div class="item-title">${user.name}</div>
+                                <div class="item-subtitle">
+                                    ${user.email} • ${user.rollno} • ${user.branch.toUpperCase()} • Batch ${user.batch}
+                                </div>
+                            </div>
+                            <div class="item-actions">
+                                <span style="background: ${user.status === 'active' ? '#28a745' : '#dc3545'}; 
+                                      color: white; padding: 4px 12px; border-radius: 15px; font-size: 12px; font-weight: 600;">
+                                    ${user.status}
+                                </span>
+                                <span style="background: ${user.role === 'admin' ? '#4361ee' : '#6c757d'}; 
+                                      color: white; padding: 4px 12px; border-radius: 15px; font-size: 12px; font-weight: 600;">
+                                    ${user.role}
+                                </span>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            } catch (error) {
+                console.error('Error loading users:', error);
+            }
+        }
+
+        async function loadAdminMessages() {
+            try {
+                const response = await fetch(CONFIG.SCRIPT_URL + '?action=get_messages');
+                const data = await response.json();
+
+                if (data.status === 'success') {
+                    const messagesList = document.getElementById('messagesListAdmin');
+                    messagesList.innerHTML = data.messages.map(msg => `
+                        <div class="data-item">
+                            <div class="item-info">
+                                <div class="item-title">${msg.message}</div>
+                                <div class="item-subtitle">
+                                    ${msg.time} • ${msg.department} • ${msg.is_anonymous ? 'Anonymous' : msg.user} • Reports: ${msg.reported || 0} • Likes: ${msg.likes || 0}
+                                </div>
+                            </div>
+                            <div class="item-actions">
+                                <button class="btn btn-sm btn-danger" onclick="deleteMessage(${msg.id})">
+                                    <i class="fas fa-trash"></i> Delete
+                                </button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            } catch (error) {
+                console.error('Error loading messages:', error);
+            }
+        }
+
+        async function deleteMessage(messageId) {
+            if (!confirm('Are you sure you want to delete this message?')) return;
+
+            try {
+                const formData = new FormData();
+                formData.append('action', 'delete_message');
+                formData.append('message_id', messageId);
+                formData.append('token', userToken);
+
+                const response = await fetch(CONFIG.SCRIPT_URL, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (data.status === 'success') {
+                    showNotification('Message deleted successfully!', 'success');
+                    loadAdminMessages();
+                } else {
+                    showNotification('Error: ' + data.message, 'error');
+                }
+            } catch (error) {
+                showNotification('Network error. Please try again.', 'error');
+            }
+        }
+
+        function loadReports() {
+            // Implementation for reports
+            document.getElementById('reportsList').innerHTML = `
+                <div class="data-item">
+                    <div class="item-info">
+                        <div class="item-title">No reported messages</div>
+                        <div class="item-subtitle">All messages are following community guidelines.</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function loadContacts() {
+            // Implementation for contacts
+            document.getElementById('contactsList').innerHTML = `
+                <div class="data-item">
+                    <div class="item-info">
+                        <div class="item-title">No contact messages</div>
+                        <div class="item-subtitle">No students have contacted admin recently.</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        async function loadAdminFiles() {
+            try {
+                const response = await fetch(CONFIG.SCRIPT_URL + '?action=get_files');
+                const data = await response.json();
+
+                if (data.status === 'success') {
+                    const filesList = document.getElementById('filesListAdmin');
+                    filesList.innerHTML = data.files.map(file => `
+                        <div class="data-item">
+                            <div class="item-info">
+                                <div class="item-title">${file.name}</div>
+                                <div class="item-subtitle">
+                                    ${file.time} • ${file.uploaded_by} • ${file.department.toUpperCase()} • ${file.size}
+                                </div>
+                            </div>
+                            <div class="item-actions">
+                                <button class="btn btn-sm" onclick="window.open('${file.url}', '_blank')">
+                                    <i class="fas fa-download"></i> Download
+                                </button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            } catch (error) {
+                console.error('Error loading files:', error);
+            }
+        }
+
+        // =============================================
+        // ANNOUNCEMENT MANAGEMENT
+        // =============================================
+
+        function showAnnouncementModal() {
+            document.getElementById('announcementModal').classList.add('active');
+        }
+
+        function hideAnnouncementModal() {
+            document.getElementById('announcementModal').classList.remove('active');
+        }
+
+        async function sendAnnouncement() {
+            const title = document.getElementById('announcementTitle').value.trim();
+            const message = document.getElementById('announcementMessage').value.trim();
+            const department = document.getElementById('announcementDepartment').value;
+
+            if (!title || !message) {
+                showNotification('Please fill all fields', 'error');
+                return;
+            }
+
+            try {
+                const formData = new FormData();
+                formData.append('action', 'send_announcement');
+                formData.append('title', title);
+                formData.append('message', message);
+                formData.append('department', department);
+                formData.append('token', userToken);
+
+                const response = await fetch(CONFIG.SCRIPT_URL, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (data.status === 'success') {
+                    showNotification('Announcement published successfully!', 'success');
+                    hideAnnouncementModal();
+                    document.getElementById('announcementTitle').value = '';
+                    document.getElementById('announcementMessage').value = '';
+                } else {
+                    showNotification('Error: ' + data.message, 'error');
+                }
+            } catch (error) {
+                showNotification('Network error. Please try again.', 'error');
+            }
+        }
+
+        // =============================================
+        // UTILITY FUNCTIONS
+        // =============================================
+
+        function loadAllData() {
+            loadMessagesForTab(currentTab);
+            loadAnnouncements();
+            loadFiles();
+        }
+
+        function startAutoRefresh() {
+            stopAutoRefresh();
+            refreshInterval = setInterval(() => {
+                if (currentUser && currentUser.role !== 'admin') {
+                    loadMessagesForTab(currentTab);
+                }
+            }, CONFIG.AUTO_REFRESH);
+        }
+
+        function stopAutoRefresh() {
+            if (refreshInterval) {
+                clearInterval(refreshInterval);
+                refreshInterval = null;
+            }
+        }
+
+        // =============================================
+        // INITIALIZATION
+        // =============================================
+
+        window.onload = function() {
+            const savedToken = localStorage.getItem('userToken');
+            const savedUser = localStorage.getItem('userData');
+            
+            if (savedToken && savedUser) {
+                userToken = savedToken;
+                currentUser = JSON.parse(savedUser);
+                
+                if (currentUser.role === 'admin') {
+                    showAdminPanel();
+                    showNotification(`Welcome back, Admin ${currentUser.name}!`, 'success');
+                } else {
+                    showStudentDashboard();
+                    showNotification(`Welcome back, ${currentUser.name}!`, 'success');
+                }
+            } else {
+                showLogin();
+            }
+        };
+    </script>
+</body>
+</html>
